@@ -26,8 +26,8 @@ msgstr "IoT Data Widget"
 
 #. Description of the plugin
 #: iot-data-widget.php
-msgid "Displays live data from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned and auto-refreshing appearance, and a built-in diagnostics page. Pro adds threshold alerts, email reports, and a public embed mode."
-msgstr "Wyświetla dane na żywo z urządzeń smart home (Home Assistant, REST API, MQTT, presety Shelly/Tasmota/ESPHome, Shelly Cloud) w witrynie za pomocą shortcode'u i bloku Gutenberga. Zawiera kreator konfiguracji, nowy wygląd z automatycznym odświeżaniem i wbudowaną stronę diagnostyki. Wersja Pro dodaje alerty progowe, raporty e-mail i tryb publicznego osadzania."
+msgid "Displays current readings from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned appearance that loads the latest value after the page opens, and a built-in diagnostics page."
+msgstr "Wyświetla bieżące odczyty z urządzeń smart home (Home Assistant, REST API, MQTT, presety Shelly/Tasmota/ESPHome, Shelly Cloud) w witrynie za pomocą shortcode'u i bloku Gutenberga. Zawiera kreator konfiguracji, nowy wygląd, który po otwarciu strony pobiera najnowszą wartość, i wbudowaną stronę diagnostyki."
 
 #. Author of the plugin
 #: iot-data-widget.php
@@ -68,10 +68,6 @@ msgstr "Pokaż widżet na pełnym ekranie, bez motywu witryny. Sprawdza się na 
 #: admin/class-admin-page.php:214
 msgid "See the chart/sparkline style"
 msgstr "Zobacz styl wykresu/mini trendu"
-
-#: admin/class-admin-page.php:215
-msgid "See the chart/sparkline style (Pro)"
-msgstr "Zobacz styl wykresu/mini trendu (Pro)"
 
 #: admin/class-admin-page.php:216
 msgid "Plot value history over time instead of a single number — insert the IoT Widget block and choose \"Chart\" or \"Sparkline\"."
@@ -1009,11 +1005,6 @@ msgstr "Importuj"
 msgid "Export history data"
 msgstr "Eksport danych historii"
 
-#: admin/views/general-settings-page.php:173
-#: includes/premium/class-history-csv-export.php:71
-msgid "CSV export of recorded history requires the Pro version."
-msgstr "Eksport CSV zarejestrowanej historii wymaga wersji Pro."
-
 #: admin/views/general-settings-page.php:177
 msgid "Downloads the raw recorded history for one connection/entity as a CSV file, for further analysis outside the plugin. Only entities used by a Chart/Sparkline widget (or manually tracked below) have history recorded."
 msgstr "Pobiera surową historię wybranej encji jako plik CSV do dalszej analizy poza wtyczką. Historia jest rejestrowana tylko dla encji użytych w widżecie Wykres lub Mini trend albo śledzonych ręcznie (poniżej)."
@@ -1322,8 +1313,8 @@ msgid "On external/shared hosting, but my device has its own cloud service (Shel
 msgstr "Hosting zewnętrzny/współdzielony, ale moje urządzenie ma własną usługę w chmurze (Shelly Cloud, Supla, publicznie dostępny Home Assistant) — moja witryna pobiera dane stamtąd"
 
 #: admin/views/wizard/step-0-location.php:53
-msgid "On external/shared hosting, but my device has its own cloud service (a publicly-reachable Home Assistant; Shelly Cloud and Supla in Pro) — my site fetches data from there"
-msgstr "Na hostingu zewnętrznym/współdzielonym, ale moje urządzenie ma własną usługę w chmurze (publicznie dostępny Home Assistant; Shelly Cloud i Supla w wersji Pro) — moja witryna pobiera dane stamtąd"
+msgid "On external/shared hosting, but my device has its own cloud service (for example a publicly-reachable Home Assistant) — my site fetches data from there"
+msgstr "Na hostingu zewnętrznym/współdzielonym, ale moje urządzenie ma własną usługę w chmurze (na przykład publicznie dostępny Home Assistant) — moja witryna pobiera dane stamtąd"
 
 #: admin/views/wizard/step-0-location.php:60
 msgid "Not sure? Choose the first option — it's the safer default."
@@ -1771,8 +1762,8 @@ msgstr "Styl „%1$s” jest nieznany. Dopuszczalne style: %2$s."
 
 #: includes/class-renderer.php:231
 #: includes/class-shortcode.php:154
-msgid "This style requires the Pro version."
-msgstr "Ten styl wymaga wersji Pro."
+msgid "This style is not available in this version."
+msgstr "Ten styl nie jest dostępny w tej wersji."
 
 #. translators: %s: error message
 #: includes/class-renderer.php:566
@@ -2499,12 +2490,6 @@ msgstr "Według Shelly Cloud urządzenie jest offline."
 #, php-format
 msgid "Path \"%s\" was not found in the Shelly Cloud response."
 msgstr "Nie znaleziono ścieżki „%s” w odpowiedzi Shelly Cloud."
-
-#. translators: %s: style name, e.g. "Chart"
-#: blocks/iot-widget/src/edit.js:89
-#, js-format
-msgid "%s (Pro)"
-msgstr "%s (Pro)"
 
 #: blocks/iot-widget/src/edit.js:101
 msgid "Grid (multiple entities)"

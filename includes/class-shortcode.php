@@ -152,10 +152,7 @@ class IOTDW_Shortcode {
 			// fatal errora, ten sam wzorzec co IOTDW_Renderer::render_history_style()
 			// dla chart/sparkline.
 			if ( ! class_exists( 'IOTDW_Grid_Items' ) ) {
-				$error = $this->error_data( __( 'This style requires the Pro version.', 'iot-data-widget' ) );
-				if ( function_exists( 'idw_fs' ) ) {
-					$error['upgrade_url'] = idw_fs()->pricing_url();
-				}
+				$error = $this->error_data( __( 'This style is not available in this version.', 'iot-data-widget' ) );
 				return $this->renderer->render( $error, 'card' );
 			}
 

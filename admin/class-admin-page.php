@@ -210,12 +210,10 @@ class IOTDW_Admin_Page {
 				'requires_class' => 'IOTDW_Embed',
 			),
 			array(
-				'label'          => $is_premium
-					? __( 'See the chart/sparkline style', 'iot-data-widget' )
-					: __( 'See the chart/sparkline style (Pro)', 'iot-data-widget' ),
+				'label'          => __( 'See the chart/sparkline style', 'iot-data-widget' ),
 				'description'    => __( 'Plot value history over time instead of a single number — insert the IoT Widget block and choose "Chart" or "Sparkline".', 'iot-data-widget' ),
-				'url'            => ( $is_premium || ! function_exists( 'idw_fs' ) ) ? admin_url( 'post-new.php' ) : idw_fs()->pricing_url(),
-				'requires_class' => '',
+				'url'            => admin_url( 'post-new.php' ),
+				'requires_class' => 'IOTDW_Renderer_Chart',
 			),
 		);
 

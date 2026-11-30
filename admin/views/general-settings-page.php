@@ -167,12 +167,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php submit_button( __( 'Import', 'iot-data-widget' ), 'secondary', 'iotdw_submit_import' ); ?>
 	</form>
 
+	<?php if ( class_exists( 'IOTDW_History_Csv_Export' ) ) : ?>
 	<h2><?php esc_html_e( 'Export history data', 'iot-data-widget' ); ?></h2>
-	<?php if ( ! class_exists( 'IOTDW_History_Csv_Export' ) ) : ?>
-		<p class="description">
-			<?php esc_html_e( 'CSV export of recorded history requires the Pro version.', 'iot-data-widget' ); ?>
-		</p>
-	<?php else : ?>
 	<p class="description">
 		<?php esc_html_e( 'Downloads the raw recorded history for one connection/entity as a CSV file, for further analysis outside the plugin. Only entities used by a Chart/Sparkline widget (or manually tracked below) have history recorded.', 'iot-data-widget' ); ?>
 	</p>

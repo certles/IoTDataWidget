@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors 1.0.12\n"
+"Project-Id-Version: IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors 1.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/maint-2\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Description of the plugin
 #: iot-data-widget.php
-msgid "Displays live data from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned and auto-refreshing appearance, and a built-in diagnostics page. Pro adds threshold alerts, email reports, and a public embed mode."
+msgid "Displays current readings from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned appearance that loads the latest value after the page opens, and a built-in diagnostics page."
 msgstr ""
 
 #. Author of the plugin
@@ -68,10 +68,6 @@ msgstr ""
 
 #: admin/class-admin-page.php:214
 msgid "See the chart/sparkline style"
-msgstr ""
-
-#: admin/class-admin-page.php:215
-msgid "See the chart/sparkline style (Pro)"
 msgstr ""
 
 #: admin/class-admin-page.php:216
@@ -1007,11 +1003,6 @@ msgstr ""
 msgid "Export history data"
 msgstr ""
 
-#: admin/views/general-settings-page.php:173
-#: includes/premium/class-history-csv-export.php:71
-msgid "CSV export of recorded history requires the Pro version."
-msgstr ""
-
 #: admin/views/general-settings-page.php:177
 msgid "Downloads the raw recorded history for one connection/entity as a CSV file, for further analysis outside the plugin. Only entities used by a Chart/Sparkline widget (or manually tracked below) have history recorded."
 msgstr ""
@@ -1320,7 +1311,7 @@ msgid "On external/shared hosting, but my device has its own cloud service (Shel
 msgstr ""
 
 #: admin/views/wizard/step-0-location.php:53
-msgid "On external/shared hosting, but my device has its own cloud service (a publicly-reachable Home Assistant; Shelly Cloud and Supla in Pro) — my site fetches data from there"
+msgid "On external/shared hosting, but my device has its own cloud service (for example a publicly-reachable Home Assistant) — my site fetches data from there"
 msgstr ""
 
 #: admin/views/wizard/step-0-location.php:60
@@ -1773,7 +1764,7 @@ msgstr ""
 
 #: includes/class-renderer.php:269
 #: includes/class-shortcode.php:155
-msgid "This style requires the Pro version."
+msgid "This style is not available in this version."
 msgstr ""
 
 #. translators: %s: status colour name, e.g. "green"
@@ -2568,12 +2559,6 @@ msgstr ""
 #: includes/premium/connectors/class-shelly-cloud-connector.php:151
 #, php-format
 msgid "Path \"%s\" was not found in the Shelly Cloud response."
-msgstr ""
-
-#. translators: %s: style name, e.g. "Chart"
-#: blocks/iot-widget/src/edit.js:89
-#, js-format
-msgid "%s (Pro)"
 msgstr ""
 
 #: blocks/iot-widget/src/edit.js:101

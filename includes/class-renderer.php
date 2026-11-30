@@ -265,10 +265,7 @@ class IOTDW_Renderer {
 	 * @return string
 	 */
 	protected function render_history_style( string $style, array $data, array $args, string $style_attr ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- unused in this default; the premium override (IOTDW_Renderer_Chart) uses all four.
-		return $this->render_error(
-			__( 'This style requires the Pro version.', 'iot-data-widget' ),
-			function_exists( 'idw_fs' ) ? idw_fs()->pricing_url() : ''
-		);
+		return $this->render_error( __( 'This style is not available in this version.', 'iot-data-widget' ) );
 	}
 
 	/**

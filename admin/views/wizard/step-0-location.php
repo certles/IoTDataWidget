@@ -50,7 +50,7 @@ $iotdw_skip_url = admin_url( 'admin.php?page=iot-data-widget' );
 			if ( class_exists( 'IOTDW_Connector_Presets' ) ) {
 				esc_html_e( 'On external/shared hosting, but my device has its own cloud service (Shelly Cloud, Supla, a publicly-reachable Home Assistant) — my site fetches data from there', 'iot-data-widget' );
 			} else {
-				esc_html_e( 'On external/shared hosting, but my device has its own cloud service (a publicly-reachable Home Assistant; Shelly Cloud and Supla in Pro) — my site fetches data from there', 'iot-data-widget' );
+				esc_html_e( 'On external/shared hosting, but my device has its own cloud service (for example a publicly-reachable Home Assistant) — my site fetches data from there', 'iot-data-widget' );
 			}
 			?>
 		</a>

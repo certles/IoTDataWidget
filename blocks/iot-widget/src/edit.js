@@ -72,25 +72,14 @@ function contrastRatio( hexA, hexB ) {
 	return ( lighter + 0.05 ) / ( darker + 0.05 );
 }
 
-// Style, których kod Pro nie ma w tej paczce (lista z PHP — fizyczna
-// obecność klas, nie licencja; patrz IOTDW_Gutenberg_Block::localize_editor_script()),
-// dostają dopisek "(Pro)" — wybór zostaje możliwy, podgląd pokazuje wtedy
-// komunikat z linkiem do cennika.
+// Style, których kodu nie ma w tej paczce (lista z PHP — fizyczna obecność
+// klas, nie licencja; patrz IOTDW_Gutenberg_Block::localize_editor_script()),
+// nie pojawiają się na liście. Sprzedaż wersji płatnych wstrzymana od 2026-12
+// (wcześniej: dopisek "(Pro)" i link do cennika). Blok z takim stylem zapisanym
+// wcześniej pokazuje administratorowi neutralny komunikat z renderera.
 const UNAVAILABLE_STYLES =
 	( window.iotdwEditorData && window.iotdwEditorData.unavailableStyles ) ||
 	[];
-
-const withProLabel = ( option ) =>
-	UNAVAILABLE_STYLES.includes( option.value )
-		? {
-				...option,
-				label: sprintf(
-					/* translators: %s: style name, e.g. "Chart" */
-					__( '%s (Pro)', 'iot-data-widget' ),
-					option.label
-				),
-		  }
-		: option;
 
 const STYLE_OPTIONS = [
 	{ label: __( 'Card', 'iot-data-widget' ), value: 'card' },
@@ -99,7 +88,7 @@ const STYLE_OPTIONS = [
 	{ label: __( 'Chart', 'iot-data-widget' ), value: 'chart' },
 	{ label: __( 'Mini trend (sparkline)', 'iot-data-widget' ), value: 'sparkline' },
 	{ label: __( 'Grid (multiple entities)', 'iot-data-widget' ), value: 'grid' },
-].map( withProLabel );
+].filter( ( option ) => ! UNAVAILABLE_STYLES.includes( option.value ) );
 
 // Style'y wymagające liczby ciągłej (łuk gauge/punkt na wykresie) — puste/
 // mylące dla wartości logicznej (poprawka §5, docs/archiwum/mvp-v2-0-push-mode-plan.md:

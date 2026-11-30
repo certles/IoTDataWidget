@@ -4,47 +4,32 @@ Tags: home assistant, temperature, smart-home, mqtt, sensor
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show Home Assistant and smart home sensor readings on your WordPress site with a shortcode or block. Pro adds more sources, history charts and alerts.
+Show Home Assistant and smart home sensor readings on your WordPress site with a shortcode or block.
 
 == Description ==
 
 IoT Data Widget lets you embed current values from smart home sensors and devices — temperature, humidity, tank levels, device status, anything with a numeric or text value — on any WordPress page or post. Activating the plugin drops you straight into a guided setup wizard that gets you from "no connection" to a working widget and a ready-to-paste shortcode in a few clicks.
 
-The free version is fully functional, not a crippled trial: unlimited connections, Home Assistant, push mode, Generic REST, the Card/Status list/Gauge display styles, the shortcode and Gutenberg block, the setup wizard, and the diagnostics page all work with no time limit and no license. Pro adds more data sources, history graphs and alerts.
+The plugin is free and fully functional, not a crippled trial: unlimited connections, Home Assistant, push mode, Generic REST, the Card/Status list/Gauge display styles, the shortcode and Gutenberg block, the setup wizard, and the diagnostics page all work with no time limit and no license.
 
 = What you can build with it =
 
 * A "conditions right now" box on a guesthouse or holiday-rental site: outdoor temperature, room temperatures, humidity.
 * A status panel for a workshop, greenhouse or server room: a pump or relay shown as "Running" with a green dot, a tank level on a gauge.
-* A kiosk tablet or lobby screen with a full-screen, theme-free page of current values (Pro).
-* An alert by email or webhook when a freezer, aquarium or boiler leaves its safe range (Pro).
 
 = Data sources =
 
 * **Home Assistant** — any entity, picked from a searchable list.
 * **Push mode** — your device, script or Home Assistant automation sends readings to your site; works from any hosting, with ready-to-paste snippets for Shelly, Tasmota, ESPHome and Home Assistant.
 * **Generic REST** — any API that returns JSON, with or without authorization.
-* **Device presets (Pro)** — Shelly, Tasmota and ESPHome (pick the device and enter its IP address, no JSONPath needed; Shelly Gen1 and ESPHome presets are in beta), and Supla (paste the channel's direct link from Supla Cloud).
-* **Shelly Cloud (Pro)**.
-* **MQTT (Pro)** — polled every 2 minutes, or real-time with the optional server-side listener (requires SSH access).
 
-= Free =
+= What's included =
 
 No time limit, no license, unlimited connections: Home Assistant, push mode, Generic REST data sources; Card/Status list/Gauge display styles; status rules (a text and a status colour for a value or range); the setup wizard, shortcode, Gutenberg block, and diagnostics page.
-
-= Pro =
-
-* **More data sources** — device presets for Shelly, Tasmota, ESPHome and Supla, Shelly Cloud, and MQTT.
-* **History graphs** — Chart and Mini trend (sparkline) display styles, plus Grid for entities from different connections in one widget.
-* **Alerts and reports** — email or webhook alerts when a value crosses a threshold, and recurring email reports with min/max/average.
-* **Embed and export** — a token-protected public embed page without the site theme, and CSV export of recorded history.
-* **Manually tracked entities** — history and alerts for widgets placed outside post content, e.g. in theme templates.
-
-Agency adds white-label branding on top of Pro. You can compare plans and upgrade from **IoT Data Widget → Upgrade** in your WordPress admin.
 
 = External services =
 
@@ -123,7 +108,7 @@ Home Assistant doesn't let you limit what a token can do — it inherits the ful
 
 = How are my device credentials protected? =
 
-Credentials you enter (Home Assistant tokens and Generic REST authorization headers — plus, in Pro, MQTT broker passwords and Shelly Cloud keys) are encrypted before being stored in your WordPress database, using a key derived from your site's own configuration. This protects them if the database itself leaks — a backup, a database dump, a SQL injection in an unrelated plugin on the same install, or a staging clone. It does **not** protect against someone who has already fully compromised your server, since the encryption key lives on that same server.
+Credentials you enter (Home Assistant tokens and Generic REST authorization headers) are encrypted before being stored in your WordPress database, using a key derived from your site's own configuration. This protects them if the database itself leaks — a backup, a database dump, a SQL injection in an unrelated plugin on the same install, or a staging clone. It does **not** protect against someone who has already fully compromised your server, since the encryption key lives on that same server.
 
 If you ever uninstall the plugin, we recommend also revoking the Home Assistant token (and rotating any other credentials you entered) from the device/service side.
 
@@ -162,6 +147,10 @@ English (default) and Polish. The Polish translation is included in the plugin a
 No telemetry beyond the opt-in Freemius diagnostics (see "External services" in the description); the plugin author never sees your data or connection details. Credentials are encrypted at rest. Fetched values are cached temporarily (WP Transients, 60s default), not logged or retained beyond that. Uninstalling leaves your data in place unless you check "Remove all plugin data" under Settings first. If the external API/instance you connect to processes personal data, your site's own privacy policy should disclose that connection.
 
 == Changelog ==
+
+= 1.0.13 =
+* Changed: paid versions are not offered at the moment, so the plugin no longer shows upgrade links, a plans page or display styles that need a paid version.
+* Changed: the plugin description on the Plugins screen says "current readings" instead of "live data". Widgets load the latest value once after the page opens; they do not refresh continuously.
 
 = 1.0.12 =
 * Fixed: the setup wizard no longer loses the whole selection when a Home Assistant entity name contains "<" (for example "Temp <20").
