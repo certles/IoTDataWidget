@@ -1,6 +1,6 @@
 === IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors ===
 Contributors: wpveloxa
-Tags: home assistant, temperature, smart-home, mqtt, sensor
+Tags: home assistant, temperature, smart-home, shelly, sensor
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -13,6 +13,8 @@ Show Home Assistant and smart home sensor readings on your WordPress site with a
 == Description ==
 
 IoT Data Widget lets you embed current values from smart home sensors and devices — temperature, humidity, tank levels, device status, anything with a numeric or text value — on any WordPress page or post. Activating the plugin drops you straight into a guided setup wizard that gets you from "no connection" to a working widget and a ready-to-paste shortcode in a few clicks.
+
+**Guide and demo:** [How to show one Home Assistant sensor on a WordPress page](https://wpveloxa.com/guides/home-assistant-sensor-wordpress/) · [live demo, in Polish](https://demo-iot.wpveloxa.com/) · [plugin page](https://wpveloxa.com/iot-data-widget/)
 
 The plugin is free and fully functional, not a crippled trial: unlimited connections, Home Assistant, push mode, Generic REST, the Card/Status list/Gauge display styles, the shortcode and Gutenberg block, the setup wizard, and the diagnostics page all work with no time limit and no license.
 
