@@ -413,7 +413,7 @@ class IOTDW_Push_Snippet_Generator {
 			"    headers:\n" .
 			'      X-IoT-Token: "%2$s"' . "\n" .
 			"    content_type: 'application/json'\n" .
-			'    payload: \'{"entity": "{{ entity }}", "value": {{ value }}}\'',
+			'    payload: \'{"entity": "{{ entity }}", "value": "{{ value }}"}\'',
 			esc_url_raw( $ingest_url ),
 			$raw_token
 		);
@@ -424,11 +424,16 @@ class IOTDW_Push_Snippet_Generator {
 			"    trigger:\n" .
 			'      - platform: state' . "\n" .
 			'        entity_id: sensor.YOUR_HA_ENTITY # replace with your real HA entity_id' . "\n" .
+			'      - platform: time_pattern' . "\n" .
+			'        minutes: "/5"' . "\n" .
+			"    condition:\n" .
+			'      - condition: template' . "\n" .
+			'        value_template: "{{ states(\'sensor.YOUR_HA_ENTITY\') | is_number }}"' . "\n" .
 			"    action:\n" .
 			"      - service: rest_command.iot_data_widget_push\n" .
 			"        data:\n" .
 			'          entity: "%1$s"' . "\n" .
-			'          value: "{{ trigger.to_state.state }}"',
+			'          value: "{{ states(\'sensor.YOUR_HA_ENTITY\') }}"',
 			$entity_key
 		);
 
@@ -454,6 +459,7 @@ class IOTDW_Push_Snippet_Generator {
 			'notes'    => array(
 				__( 'Not yet verified against a real Home Assistant instance — built from the official rest_command integration documentation.', 'iot-data-widget' ),
 				__( 'Home Assistant can usually reach your site\'s public URL directly and be reached back the same way — pull mode (Home Assistant connector) is often simpler if your WordPress and Home Assistant are on the same network. Use push here mainly if your site is hosted externally and Home Assistant is not otherwise reachable from it (e.g. no Nabu Casa/reverse proxy).', 'iot-data-widget' ),
+				__( 'Replace all three occurrences of sensor.YOUR_HA_ENTITY. The automation also sends every 5 minutes, so the widget does not mark a steady value as stale, and skips the request while the sensor is unavailable.', 'iot-data-widget' ),
 			),
 		);
 	}

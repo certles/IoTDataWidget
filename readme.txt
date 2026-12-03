@@ -1,10 +1,10 @@
-=== IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors ===
+=== IoT Data Widget – Home Assistant & Smart Home Sensors ===
 Contributors: wpveloxa
 Tags: home assistant, temperature, smart-home, shelly, sensor
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,11 @@ English (default) and Polish. The Polish translation is included in the plugin a
 No telemetry beyond the opt-in Freemius diagnostics (see "External services" in the description); the plugin author never sees your data or connection details. Credentials are encrypted at rest. Fetched values are cached temporarily (WP Transients, 60s default), not logged or retained beyond that. Uninstalling leaves your data in place unless you check "Remove all plugin data" under Settings first. If the external API/instance you connect to processes personal data, your site's own privacy policy should disclose that connection.
 
 == Changelog ==
+
+= 1.0.14 =
+* Changed: the plugin name no longer mentions MQTT, because the MQTT connector is not part of the free version.
+* Added: plugin homepage link (wpveloxa.com) on WordPress.org.
+* Fixed: the Home Assistant push snippet sends the value as text, so an unavailable sensor no longer causes an invalid request, and the automation also sends every 5 minutes, so a steady value is not marked as stale.
 
 = 1.0.13 =
 * Changed: paid versions are not offered at the moment, so the plugin no longer shows upgrade links, a plans page or display styles that need a paid version.

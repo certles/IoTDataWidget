@@ -2,21 +2,26 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors 1.0.13\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/maint-2\n"
+"Project-Id-Version: IoT Data Widget – Home Assistant & Smart Home Sensors 1.0.14\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iot-data-widget\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T12:50:25+00:00\n"
+"POT-Creation-Date: 2026-12-03T09:54:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iot-data-widget\n"
 
 #. Plugin Name of the plugin
 #: iot-data-widget.php
-msgid "IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors"
+msgid "IoT Data Widget – Home Assistant & Smart Home Sensors"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: iot-data-widget.php
+msgid "https://wpveloxa.com/iot-data-widget/"
 msgstr ""
 
 #. Description of the plugin
@@ -66,17 +71,17 @@ msgstr ""
 msgid "Show a widget full-screen, without the site theme — great for a kiosk tablet or iframe. Open any post with a widget and look for \"Public embed\" in the sidebar."
 msgstr ""
 
-#: admin/class-admin-page.php:214
+#: admin/class-admin-page.php:213
 msgid "See the chart/sparkline style"
 msgstr ""
 
-#: admin/class-admin-page.php:216
+#: admin/class-admin-page.php:214
 msgid "Plot value history over time instead of a single number — insert the IoT Widget block and choose \"Chart\" or \"Sparkline\"."
 msgstr ""
 
-#: admin/class-admin-page.php:252
-#: admin/class-admin-page.php:268
-#: admin/class-admin-page.php:552
+#: admin/class-admin-page.php:250
+#: admin/class-admin-page.php:266
+#: admin/class-admin-page.php:550
 #: admin/class-alert-rules-page.php:158
 #: admin/class-alert-rules-page.php:239
 #: admin/class-email-reports-page.php:151
@@ -93,40 +98,40 @@ msgstr ""
 msgid "Insufficient permissions."
 msgstr ""
 
-#: admin/class-admin-page.php:362
+#: admin/class-admin-page.php:360
 #: includes/class-rest-api.php:530
 msgid "Unknown connection type."
 msgstr ""
 
-#: admin/class-admin-page.php:475
+#: admin/class-admin-page.php:473
 msgid "A valid EMQX REST API base URL is required."
 msgstr ""
 
-#: admin/class-admin-page.php:482
+#: admin/class-admin-page.php:480
 msgid "Broker host is required."
 msgstr ""
 
-#: admin/class-admin-page.php:488
+#: admin/class-admin-page.php:486
 msgid "Broker port must be a number between 1 and 65535."
 msgstr ""
 
-#: admin/class-admin-page.php:511
+#: admin/class-admin-page.php:509
 msgid "Unknown device type."
 msgstr ""
 
-#: admin/class-admin-page.php:515
+#: admin/class-admin-page.php:513
 msgid "Device IP address is required."
 msgstr ""
 
-#: admin/class-admin-page.php:533
+#: admin/class-admin-page.php:531
 msgid "A valid Shelly Cloud server address is required."
 msgstr ""
 
-#: admin/class-admin-page.php:537
+#: admin/class-admin-page.php:535
 msgid "Device ID is required."
 msgstr ""
 
-#: admin/class-admin-page.php:541
+#: admin/class-admin-page.php:539
 msgid "Authorization cloud key is required."
 msgstr ""
 
@@ -503,7 +508,7 @@ msgstr ""
 #: admin/class-setup-wizard.php:366
 #: admin/class-setup-wizard.php:671
 #: includes/class-connector-manager.php:57
-#: includes/class-push-snippet-generator.php:436
+#: includes/class-push-snippet-generator.php:441
 msgid "Home Assistant"
 msgstr ""
 
@@ -625,14 +630,14 @@ msgid "IoT Data Widget — Appearance"
 msgstr ""
 
 #: admin/class-style-settings-page.php:57
-#: blocks/iot-widget/src/edit.js:726
+#: blocks/iot-widget/src/edit.js:715
 msgid "Appearance"
 msgstr ""
 
 #. translators: %s: computed contrast ratio, e.g. "3.20" — substituted client-side in style-settings-preview.js, not by PHP.
 #. translators: %s: computed contrast ratio, e.g. "3.20"
 #: admin/class-style-settings-page.php:114
-#: blocks/iot-widget/src/edit.js:776
+#: blocks/iot-widget/src/edit.js:765
 #, php-format,js-format
 msgid "Low contrast: text vs. background is %s:1 — WCAG AA recommends at least 4.5:1 for readable text."
 msgstr ""
@@ -640,7 +645,7 @@ msgstr ""
 #. translators: %s: computed contrast ratio, e.g. "2.10" — substituted client-side in style-settings-preview.js, not by PHP.
 #. translators: %s: computed contrast ratio, e.g. "2.10"
 #: admin/class-style-settings-page.php:116
-#: blocks/iot-widget/src/edit.js:786
+#: blocks/iot-widget/src/edit.js:775
 #, php-format,js-format
 msgid "Low contrast: accent vs. background is %s:1 — WCAG AA recommends at least 3:1 for the gauge/sparkline to stay visible."
 msgstr ""
@@ -650,7 +655,7 @@ msgid "Living room temperature"
 msgstr ""
 
 #: admin/views/connector-form.php:18
-#: admin/views/general-settings-page.php:281
+#: admin/views/general-settings-page.php:277
 #: admin/views/wizard/step-push-2-channel.php:35
 #: includes/premium/admin-views/alert-rule-form.php:20
 #: includes/premium/admin-views/email-report-form.php:20
@@ -763,14 +768,14 @@ msgstr ""
 
 #: admin/views/diagnostics.php:151
 #: admin/views/diagnostics.php:239
-#: admin/views/general-settings-page.php:186
-#: admin/views/general-settings-page.php:244
-#: admin/views/general-settings-page.php:294
+#: admin/views/general-settings-page.php:182
+#: admin/views/general-settings-page.php:240
+#: admin/views/general-settings-page.php:290
 #: includes/premium/admin-views/alert-rule-form.php:33
 #: includes/premium/admin-views/alert-rules-page.php:40
 #: includes/premium/admin-views/email-report-form.php:33
 #: includes/premium/admin-views/email-reports-page.php:40
-#: blocks/iot-widget/src/edit.js:550
+#: blocks/iot-widget/src/edit.js:539
 #: blocks/iot-widget/src/grid-item-editor.js:57
 msgid "Connection"
 msgstr ""
@@ -810,11 +815,11 @@ msgid "No connections configured yet."
 msgstr ""
 
 #: admin/views/diagnostics.php:240
-#: admin/views/general-settings-page.php:199
-#: admin/views/general-settings-page.php:210
-#: admin/views/general-settings-page.php:245
-#: admin/views/general-settings-page.php:310
-#: admin/views/general-settings-page.php:321
+#: admin/views/general-settings-page.php:195
+#: admin/views/general-settings-page.php:206
+#: admin/views/general-settings-page.php:241
+#: admin/views/general-settings-page.php:306
+#: admin/views/general-settings-page.php:317
 #: admin/views/wizard/step-5-done.php:34
 #: admin/views/wizard/step-push-3-snippet.php:117
 #: includes/premium/admin-views/alert-rule-form.php:53
@@ -823,8 +828,8 @@ msgstr ""
 #: includes/premium/admin-views/email-report-form.php:53
 #: includes/premium/admin-views/email-report-form.php:64
 #: includes/premium/admin-views/email-reports-page.php:41
-#: blocks/iot-widget/src/edit.js:587
-#: blocks/iot-widget/src/edit.js:605
+#: blocks/iot-widget/src/edit.js:576
+#: blocks/iot-widget/src/edit.js:594
 #: blocks/iot-widget/src/grid-item-editor.js:87
 #: blocks/iot-widget/src/grid-item-editor.js:101
 msgid "Entity"
@@ -999,126 +1004,126 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: admin/views/general-settings-page.php:170
+#: admin/views/general-settings-page.php:171
 msgid "Export history data"
 msgstr ""
 
-#: admin/views/general-settings-page.php:177
+#: admin/views/general-settings-page.php:173
 msgid "Downloads the raw recorded history for one connection/entity as a CSV file, for further analysis outside the plugin. Only entities used by a Chart/Sparkline widget (or manually tracked below) have history recorded."
 msgstr ""
 
-#: admin/views/general-settings-page.php:189
-#: admin/views/general-settings-page.php:297
+#: admin/views/general-settings-page.php:185
+#: admin/views/general-settings-page.php:293
 #: includes/premium/admin-views/alert-rule-form.php:40
 #: includes/premium/admin-views/email-report-form.php:40
-#: blocks/iot-widget/src/edit.js:454
+#: blocks/iot-widget/src/edit.js:443
 msgid "— select connection —"
 msgstr ""
 
-#: admin/views/general-settings-page.php:204
-#: admin/views/general-settings-page.php:315
+#: admin/views/general-settings-page.php:200
+#: admin/views/general-settings-page.php:311
 #: includes/premium/admin-views/alert-rule-form.php:58
 #: includes/premium/admin-views/email-report-form.php:58
-#: blocks/iot-widget/src/edit.js:599
+#: blocks/iot-widget/src/edit.js:588
 #: blocks/iot-widget/src/grid-item-editor.js:94
 msgid "Enter manually instead"
 msgstr ""
 
-#: admin/views/general-settings-page.php:214
+#: admin/views/general-settings-page.php:210
 msgid "Useful if the entity was renamed/removed from the live connection since history was recorded."
 msgstr ""
 
-#: admin/views/general-settings-page.php:218
-#: admin/views/general-settings-page.php:332
+#: admin/views/general-settings-page.php:214
+#: admin/views/general-settings-page.php:328
 #: includes/premium/admin-views/alert-rule-form.php:75
 #: includes/premium/admin-views/email-report-form.php:75
-#: blocks/iot-widget/src/edit.js:632
+#: blocks/iot-widget/src/edit.js:621
 #: blocks/iot-widget/src/grid-item-editor.js:107
 msgid "Choose from list instead"
 msgstr ""
 
-#: admin/views/general-settings-page.php:224
+#: admin/views/general-settings-page.php:220
 msgid "From"
 msgstr ""
 
-#: admin/views/general-settings-page.php:228
+#: admin/views/general-settings-page.php:224
 msgid "To"
 msgstr ""
 
-#: admin/views/general-settings-page.php:233
+#: admin/views/general-settings-page.php:229
 msgid "Download CSV"
 msgstr ""
 
-#: admin/views/general-settings-page.php:237
+#: admin/views/general-settings-page.php:233
 msgid "Manually tracked entities"
 msgstr ""
 
-#: admin/views/general-settings-page.php:239
+#: admin/views/general-settings-page.php:235
 msgid "Widgets placed in post/page content are detected automatically. If you output a widget from a theme template instead (e.g. in a widget area or a custom page template), add it here so it still gets polled for history/alerts even though there's no post content to scan."
 msgstr ""
 
-#: admin/views/general-settings-page.php:246
-#: blocks/iot-widget/src/edit.js:499
+#: admin/views/general-settings-page.php:242
+#: blocks/iot-widget/src/edit.js:488
 msgid "Style"
 msgstr ""
 
-#: admin/views/general-settings-page.php:258
+#: admin/views/general-settings-page.php:254
 msgid "Stop tracking this entity?"
 msgstr ""
 
-#: admin/views/general-settings-page.php:259
+#: admin/views/general-settings-page.php:255
 #: blocks/iot-widget/src/grid-item-editor.js:117
 msgid "Remove"
 msgstr ""
 
-#: admin/views/general-settings-page.php:272
+#: admin/views/general-settings-page.php:268
 msgid "No manually tracked entities yet."
 msgstr ""
 
-#: admin/views/general-settings-page.php:273
+#: admin/views/general-settings-page.php:269
 msgid "Track your first entity"
 msgstr ""
 
-#: admin/views/general-settings-page.php:305
+#: admin/views/general-settings-page.php:301
 #: includes/premium/admin-views/alert-rule-form.php:48
 #: includes/premium/admin-views/email-report-form.php:48
 msgid "No connections configured yet. Add one under IoT Data Widget → Connections first."
 msgstr ""
 
-#: admin/views/general-settings-page.php:338
+#: admin/views/general-settings-page.php:334
 msgid "Widget style"
 msgstr ""
 
-#: admin/views/general-settings-page.php:341
-#: blocks/iot-widget/src/edit.js:96
+#: admin/views/general-settings-page.php:337
+#: blocks/iot-widget/src/edit.js:85
 msgid "Card"
 msgstr ""
 
-#: admin/views/general-settings-page.php:342
-#: blocks/iot-widget/src/edit.js:97
+#: admin/views/general-settings-page.php:338
+#: blocks/iot-widget/src/edit.js:86
 msgid "Status list"
 msgstr ""
 
-#: admin/views/general-settings-page.php:343
-#: blocks/iot-widget/src/edit.js:98
+#: admin/views/general-settings-page.php:339
+#: blocks/iot-widget/src/edit.js:87
 msgid "Gauge"
 msgstr ""
 
-#: admin/views/general-settings-page.php:344
-#: blocks/iot-widget/src/edit.js:99
+#: admin/views/general-settings-page.php:340
+#: blocks/iot-widget/src/edit.js:88
 msgid "Chart"
 msgstr ""
 
-#: admin/views/general-settings-page.php:345
-#: blocks/iot-widget/src/edit.js:100
+#: admin/views/general-settings-page.php:341
+#: blocks/iot-widget/src/edit.js:89
 msgid "Mini trend (sparkline)"
 msgstr ""
 
-#: admin/views/general-settings-page.php:348
+#: admin/views/general-settings-page.php:344
 msgid "Must match the style actually rendered by your theme template — Chart/Sparkline are what determine whether this entity gets recorded into history."
 msgstr ""
 
-#: admin/views/general-settings-page.php:354
+#: admin/views/general-settings-page.php:350
 msgid "Add manually tracked entity"
 msgstr ""
 
@@ -1249,17 +1254,17 @@ msgid "These are the default colors, corner radius and font size used by every w
 msgstr ""
 
 #: admin/views/style-settings-page.php:40
-#: blocks/iot-widget/src/edit.js:740
+#: blocks/iot-widget/src/edit.js:729
 msgid "Background color"
 msgstr ""
 
 #: admin/views/style-settings-page.php:52
-#: blocks/iot-widget/src/edit.js:748
+#: blocks/iot-widget/src/edit.js:737
 msgid "Text color"
 msgstr ""
 
 #: admin/views/style-settings-page.php:64
-#: blocks/iot-widget/src/edit.js:756
+#: blocks/iot-widget/src/edit.js:745
 msgid "Accent color"
 msgstr ""
 
@@ -1268,7 +1273,7 @@ msgid "Used for the gauge fill and the sparkline line."
 msgstr ""
 
 #: admin/views/style-settings-page.php:83
-#: blocks/iot-widget/src/edit.js:799
+#: blocks/iot-widget/src/edit.js:788
 msgid "Corner radius"
 msgstr ""
 
@@ -1278,7 +1283,7 @@ msgid "px"
 msgstr ""
 
 #: admin/views/style-settings-page.php:100
-#: blocks/iot-widget/src/edit.js:806
+#: blocks/iot-widget/src/edit.js:795
 msgid "Font size"
 msgstr ""
 
@@ -1397,13 +1402,13 @@ msgid "Domain"
 msgstr ""
 
 #: admin/views/wizard/step-3-entity.php:78
-#: blocks/iot-widget/src/edit.js:580
+#: blocks/iot-widget/src/edit.js:569
 #: blocks/iot-widget/src/grid-item-editor.js:80
 msgid "All domains"
 msgstr ""
 
 #: admin/views/wizard/step-3-entity.php:83
-#: blocks/iot-widget/src/edit.js:568
+#: blocks/iot-widget/src/edit.js:557
 msgid "Entities"
 msgstr ""
 
@@ -1733,26 +1738,30 @@ msgstr ""
 msgid "Not yet verified against real ESPHome hardware — built from the official http_request component documentation. ESPHome supports custom headers, so the token travels in a header here, not the URL."
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:440
+#: includes/class-push-snippet-generator.php:445
 msgid "configuration.yaml — rest_command (add once)"
 msgstr ""
 
 #. translators: %s: entity name
-#: includes/class-push-snippet-generator.php:447
+#: includes/class-push-snippet-generator.php:452
 #, php-format
 msgid "Automation for \"%s\" — one per entity you want to push"
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:455
+#: includes/class-push-snippet-generator.php:460
 msgid "Not yet verified against a real Home Assistant instance — built from the official rest_command integration documentation."
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:456
+#: includes/class-push-snippet-generator.php:461
 msgid "Home Assistant can usually reach your site's public URL directly and be reached back the same way — pull mode (Home Assistant connector) is often simpler if your WordPress and Home Assistant are on the same network. Use push here mainly if your site is hosted externally and Home Assistant is not otherwise reachable from it (e.g. no Nabu Casa/reverse proxy)."
 msgstr ""
 
+#: includes/class-push-snippet-generator.php:462
+msgid "Replace all three occurrences of sensor.YOUR_HA_ENTITY. The automation also sends every 5 minutes, so the widget does not mark a steady value as stale, and skips the request while the sensor is unavailable."
+msgstr ""
+
 #: includes/class-renderer.php:212
-#: blocks/iot-widget/src/edit.js:507
+#: blocks/iot-widget/src/edit.js:496
 msgid "This entity holds an on/off-style value, not a continuous number — Gauge, Chart, and Mini trend aren't available for it. Use Status list (or Card) instead."
 msgstr ""
 
@@ -1762,52 +1771,52 @@ msgstr ""
 msgid "Unknown style \"%1$s\" — valid styles are: %2$s."
 msgstr ""
 
-#: includes/class-renderer.php:269
+#: includes/class-renderer.php:268
 #: includes/class-shortcode.php:155
 msgid "This style is not available in this version."
 msgstr ""
 
 #. translators: %s: status colour name, e.g. "green"
-#: includes/class-renderer.php:434
-#: includes/class-shortcode.php:744
+#: includes/class-renderer.php:431
+#: includes/class-shortcode.php:741
 #: includes/premium/class-embed.php:230
 #, php-format
 msgid "Status: %s"
 msgstr ""
 
 #. translators: 1: measurement name, 2: current value and optional unit
-#: includes/class-renderer.php:480
+#: includes/class-renderer.php:477
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: measurement name
-#: includes/class-renderer.php:487
+#: includes/class-renderer.php:484
 #, php-format
 msgid "%1$s: measurement unavailable"
 msgstr ""
 
-#: includes/class-renderer.php:522
+#: includes/class-renderer.php:519
 msgid "No measurement available."
 msgstr ""
 
 #. translators: %s: error message
-#: includes/class-renderer.php:634
+#: includes/class-renderer.php:631
 #, php-format
 msgid "IoT Data Widget: %s (visible to administrators only)"
 msgstr ""
 
-#: includes/class-renderer.php:644
+#: includes/class-renderer.php:641
 msgid "Upgrade to Pro"
 msgstr ""
 
 #. translators: %s: local date/time the value was last updated
-#: includes/class-renderer.php:804
+#: includes/class-renderer.php:801
 #, php-format
 msgid "Updated %s"
 msgstr ""
 
-#: includes/class-renderer.php:808
+#: includes/class-renderer.php:805
 msgid "Data may be out of date"
 msgstr ""
 
@@ -1893,50 +1902,50 @@ msgstr ""
 msgid "Something not working? Ask on the support forum"
 msgstr ""
 
-#: includes/class-shortcode.php:168
+#: includes/class-shortcode.php:165
 msgid "Fill in the \"connection\" and \"entity\" attributes in the [iotdw_widget] shortcode."
 msgstr ""
 
 #. translators: %s: connection name or ID given in the shortcode
-#: includes/class-shortcode.php:181
-#: includes/class-shortcode.php:485
-#: includes/class-shortcode.php:564
+#: includes/class-shortcode.php:178
+#: includes/class-shortcode.php:482
+#: includes/class-shortcode.php:561
 #, php-format
 msgid "Connection \"%s\" was not found."
 msgstr ""
 
-#: includes/class-shortcode.php:458
+#: includes/class-shortcode.php:455
 msgid "Powered by IoT Data Widget"
 msgstr ""
 
-#: includes/class-shortcode.php:472
+#: includes/class-shortcode.php:469
 msgid "Fill in the \"connection\" and \"entities\" attributes (comma-separated entity IDs) in the [iotdw_widget style=\"list\"] shortcode."
 msgstr ""
 
-#: includes/class-shortcode.php:545
+#: includes/class-shortcode.php:542
 msgid "Add at least one entity to the [iotdw_widget style=\"grid\"] shortcode via the \"items\" attribute."
 msgstr ""
 
-#: includes/class-shortcode.php:546
+#: includes/class-shortcode.php:543
 msgid "The \"items\" attribute of the [iotdw_widget style=\"grid\"] shortcode must be a comma-separated list of \"connection|entity\" pairs (e.g. items=\"Home|sensor.temperature,Workshop|relay_state\") — none of the given items matched that format."
 msgstr ""
 
 #. translators: %s: PHP error message
-#: includes/class-shortcode.php:801
-#: includes/class-shortcode.php:840
+#: includes/class-shortcode.php:798
+#: includes/class-shortcode.php:837
 #, php-format
 msgid "Unexpected connector error: %s"
 msgstr ""
 
-#: includes/class-shortcode.php:974
+#: includes/class-shortcode.php:971
 #: includes/class-value-normalizer.php:130
-#: blocks/iot-widget/src/edit.js:662
+#: blocks/iot-widget/src/edit.js:651
 msgid "On"
 msgstr ""
 
-#: includes/class-shortcode.php:975
+#: includes/class-shortcode.php:972
 #: includes/class-value-normalizer.php:133
-#: blocks/iot-widget/src/edit.js:672
+#: blocks/iot-widget/src/edit.js:661
 msgid "Off"
 msgstr ""
 
@@ -2416,12 +2425,12 @@ msgid "No data was recorded for %s in this period."
 msgstr ""
 
 #: includes/premium/class-email-report-dispatcher.php:209
-#: blocks/iot-widget/src/edit.js:694
+#: blocks/iot-widget/src/edit.js:683
 msgid "Minimum"
 msgstr ""
 
 #: includes/premium/class-email-report-dispatcher.php:212
-#: blocks/iot-widget/src/edit.js:699
+#: blocks/iot-widget/src/edit.js:688
 msgid "Maximum"
 msgstr ""
 
@@ -2471,6 +2480,10 @@ msgstr ""
 
 #: includes/premium/class-embed.php:361
 msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/premium/class-history-csv-export.php:71
+msgid "CSV export of recorded history requires the Pro version."
 msgstr ""
 
 #: includes/premium/class-history-csv-export.php:91
@@ -2561,126 +2574,126 @@ msgstr ""
 msgid "Path \"%s\" was not found in the Shelly Cloud response."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:101
+#: blocks/iot-widget/src/edit.js:90
 msgid "Grid (multiple entities)"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:172
+#: blocks/iot-widget/src/edit.js:161
 msgid "Last hour"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:173
+#: blocks/iot-widget/src/edit.js:162
 msgid "Last 6 hours"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:174
+#: blocks/iot-widget/src/edit.js:163
 msgid "Last 24 hours"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:175
+#: blocks/iot-widget/src/edit.js:164
 msgid "Last 7 days"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:176
+#: blocks/iot-widget/src/edit.js:165
 msgid "Last 30 days"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:334
+#: blocks/iot-widget/src/edit.js:323
 #: blocks/iot-widget/src/grid-item-editor.js:35
 msgid "Could not load entities for this connection."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:497
+#: blocks/iot-widget/src/edit.js:486
 msgid "Widget settings"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:516
+#: blocks/iot-widget/src/edit.js:505
 msgid "No connections configured yet. Add one under IoT Data Widget → Connections."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:536
+#: blocks/iot-widget/src/edit.js:525
 msgid "Add entity"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:540
+#: blocks/iot-widget/src/edit.js:529
 msgid "Add at least one entity above — each row can come from a different connection."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:561
+#: blocks/iot-widget/src/edit.js:550
 #: blocks/iot-widget/src/grid-item-editor.js:68
 msgid "Check connection settings"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:577
+#: blocks/iot-widget/src/edit.js:566
 #: blocks/iot-widget/src/grid-item-editor.js:77
 msgid "Filter by domain"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:587
+#: blocks/iot-widget/src/edit.js:576
 msgid "Entity (saved)"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:595
+#: blocks/iot-widget/src/edit.js:584
 msgid "Browse all entities"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:639
+#: blocks/iot-widget/src/edit.js:628
 msgid "Home Assistant: entity ID (e.g. sensor.living_room) — pick from suggestions. Generic REST: path to the value in the JSON response (e.g. data.temperature)."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:651
+#: blocks/iot-widget/src/edit.js:640
 msgid "Label (optional)"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:652
+#: blocks/iot-widget/src/edit.js:641
 msgid "Overrides the label from the connector — useful for Generic REST, where it otherwise shows the raw JSON path."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:661
+#: blocks/iot-widget/src/edit.js:650
 msgid "Label for \"on\" (optional)"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:663
+#: blocks/iot-widget/src/edit.js:652
 msgid "Shown instead of the raw on/off-style value for on/off-style entities — e.g. \"Open\" for a contact sensor. Leave blank for the default."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:671
+#: blocks/iot-widget/src/edit.js:660
 msgid "Label for \"off\" (optional)"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:682
+#: blocks/iot-widget/src/edit.js:671
 msgid "Status rules"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:708
+#: blocks/iot-widget/src/edit.js:697
 msgid "History range"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:717
+#: blocks/iot-widget/src/edit.js:706
 msgid "Points shown"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:718
+#: blocks/iot-widget/src/edit.js:707
 msgid "Caps the sparkline to the last N points within the selected range."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:728
+#: blocks/iot-widget/src/edit.js:717
 msgid "Customize appearance for this widget"
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:731
+#: blocks/iot-widget/src/edit.js:720
 msgid "This widget ignores the global appearance settings below."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:732
+#: blocks/iot-widget/src/edit.js:721
 msgid "This widget follows the global appearance settings (IoT Data Widget → Appearance)."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:821
+#: blocks/iot-widget/src/edit.js:810
 msgid "Chart preview isn’t available in the editor — view the published page to see it render."
 msgstr ""
 
-#: blocks/iot-widget/src/edit.js:831
+#: blocks/iot-widget/src/edit.js:820
 msgid "IoT Data Widget — select a connection and entity in the sidebar."
 msgstr ""
 

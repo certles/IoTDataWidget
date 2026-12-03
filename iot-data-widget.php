@@ -1,9 +1,10 @@
 <?php
 
 /**
- * Plugin Name:       IoT Data Widget – Home Assistant, MQTT & Smart Home Sensors
+ * Plugin Name:       IoT Data Widget – Home Assistant & Smart Home Sensors
  * Description:       Displays current readings from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned appearance that loads the latest value after the page opens, and a built-in diagnostics page.
- * Version:           1.0.13
+ * Plugin URI:        https://wpveloxa.com/iot-data-widget/
+ * Version:           1.0.14
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            WPVeloxa
@@ -179,7 +180,7 @@ if ( function_exists( 'idw_fs' ) ) {
         do_action( 'idw_fs_loaded' );
         // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals
     }
-    define( 'IOTDW_VERSION', '1.0.13' );
+    define( 'IOTDW_VERSION', '1.0.14' );
     define( 'IOTDW_PLUGIN_FILE', __FILE__ );
     define( 'IOTDW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'IOTDW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
