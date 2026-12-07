@@ -4,7 +4,7 @@ Tags: home assistant, temperature, smart-home, shelly, sensor
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,12 @@ English (default) and Polish. The Polish translation is included in the plugin a
 No telemetry beyond the opt-in Freemius diagnostics (see "External services" in the description); the plugin author never sees your data or connection details. Credentials are encrypted at rest. Fetched values are cached temporarily (WP Transients, 60s default), not logged or retained beyond that. Uninstalling leaves your data in place unless you check "Remove all plugin data" under Settings first. If the external API/instance you connect to processes personal data, your site's own privacy policy should disclose that connection.
 
 == Changelog ==
+
+= 1.0.15 =
+* Changed: the plugin description lists only what the free version includes.
+* Changed: the Home Assistant push snippet is marked as verified after a test with a real Home Assistant.
+* Fixed: the Tasmota rule keeps the port of your site address (for example :8888), so readings also arrive when your site does not use the default port.
+* Improved: the Tasmota setup notes explain that Tasmota on ESP8266 sends data over plain HTTP.
 
 = 1.0.14 =
 * Changed: the plugin name no longer mentions MQTT, because the MQTT connector is not part of the free version.

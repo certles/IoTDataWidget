@@ -308,12 +308,18 @@ class IOTDW_Push_Snippet_Generator {
 	 * @return array{label: string, verified: bool, blocks: array<int, array{title: string, language: string, code: string}>, notes: string[]}
 	 */
 	private static function tasmota( string $ingest_url, string $raw_token, array $entity_keys ): array {
-		$host_and_path = preg_replace( '#^https?://#', '', $ingest_url );
-		$entity_key    = $entity_keys[0] ?? 'entity';
+		$entity_key = $entity_keys[0] ?? 'entity';
+		// Tasmota: [host:port], domyślnie port 80 — bez portu reguła trafia na
+		// zły port, gdy strona działa np. na :8888 (zgłoszenie 2026-12-04).
+		$host = (string) wp_parse_url( $ingest_url, PHP_URL_HOST );
+		$port = wp_parse_url( $ingest_url, PHP_URL_PORT );
+		if ( $port ) {
+			$host .= ':' . (int) $port;
+		}
 
 		$rule = sprintf(
 			'Rule1 ON Power1#State DO WebSend [%1$s]%2$s?token=%3$s&entity=%4$s&value=%%value%% ENDON' . "\n" . 'Rule1 1',
-			wp_parse_url( $ingest_url, PHP_URL_HOST ),
+			$host,
 			wp_parse_url( $ingest_url, PHP_URL_PATH ),
 			rawurlencode( $raw_token ),
 			rawurlencode( $entity_key )
@@ -336,6 +342,7 @@ class IOTDW_Push_Snippet_Generator {
 			'notes'    => array(
 				__( 'WebSend cannot set custom headers, so the token travels in the URL (see the warning under "Security" in this plugin\'s documentation). WebSend also has a length limit (511 characters on most builds) — confirmed on real hardware that a channel token plus this rule fits with plenty of room to spare.', 'iot-data-widget' ),
 				__( 'For a numeric sensor (temperature, power...), replace "Power1#State" with the matching Tasmota rule trigger for your sensor and "%value%" stays the same.', 'iot-data-widget' ),
+				__( 'On ESP8266 devices (many Sonoff plugs and switches) Tasmota sends this rule over plain HTTP, so the token travels unencrypted. Use a separate channel for this device. If your site redirects HTTP to HTTPS, nothing will arrive: allow plain HTTP for /wp-json/iot-data-widget/v1/ingest or send the value through Home Assistant.', 'iot-data-widget' ),
 			),
 		);
 	}
@@ -394,8 +401,9 @@ class IOTDW_Push_Snippet_Generator {
 
 	/**
 	 * Home Assistant — rest_command w configuration.yaml + automatyzacja
-	 * wyzwalana zmianą stanu. Zbudowane wg dokumentacji integracji
-	 * rest_command — NIE zweryfikowane fizycznie w tej sesji.
+	 * wyzwalana zmianą stanu i co 5 minut. Zweryfikowane 2026-12-04
+	 * (HA 2026.11.3 → demo-iot 1.0.14 po HTTPS): wartość dotarła, warunek
+	 * is_number blokuje stan unknown, !secret działa.
 	 *
 	 * @param string   $ingest_url  Pełny URL endpointu /ingest.
 	 * @param string   $raw_token   Surowy token.
@@ -439,7 +447,7 @@ class IOTDW_Push_Snippet_Generator {
 
 		return array(
 			'label'    => __( 'Home Assistant', 'iot-data-widget' ),
-			'verified' => false,
+			'verified' => true,
 			'blocks'   => array(
 				array(
 					'title'    => __( 'configuration.yaml — rest_command (add once)', 'iot-data-widget' ),
@@ -457,7 +465,6 @@ class IOTDW_Push_Snippet_Generator {
 				),
 			),
 			'notes'    => array(
-				__( 'Not yet verified against a real Home Assistant instance — built from the official rest_command integration documentation.', 'iot-data-widget' ),
 				__( 'Home Assistant can usually reach your site\'s public URL directly and be reached back the same way — pull mode (Home Assistant connector) is often simpler if your WordPress and Home Assistant are on the same network. Use push here mainly if your site is hosted externally and Home Assistant is not otherwise reachable from it (e.g. no Nabu Casa/reverse proxy).', 'iot-data-widget' ),
 				__( 'Replace all three occurrences of sensor.YOUR_HA_ENTITY. The automation also sends every 5 minutes, so the widget does not mark a steady value as stale, and skips the request while the sensor is unavailable.', 'iot-data-widget' ),
 			),

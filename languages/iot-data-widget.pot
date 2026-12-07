@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IoT Data Widget – Home Assistant & Smart Home Sensors 1.0.14\n"
+"Project-Id-Version: IoT Data Widget – Home Assistant & Smart Home Sensors 1.0.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iot-data-widget\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T09:54:42+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:43:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iot-data-widget\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: iot-data-widget.php
-msgid "Displays current readings from smart home devices (Home Assistant, REST API, MQTT, Shelly/Tasmota/ESPHome presets, Shelly Cloud) on your website via shortcode and Gutenberg block, with a guided setup wizard, a redesigned appearance that loads the latest value after the page opens, and a built-in diagnostics page."
+msgid "Displays current readings from smart home devices (Home Assistant, push from Shelly/Tasmota/ESPHome, any REST API) on your website via shortcode and Gutenberg block, with a guided setup wizard and a built-in diagnostics page."
 msgstr ""
 
 #. Author of the plugin
@@ -508,7 +508,7 @@ msgstr ""
 #: admin/class-setup-wizard.php:366
 #: admin/class-setup-wizard.php:671
 #: includes/class-connector-manager.php:57
-#: includes/class-push-snippet-generator.php:441
+#: includes/class-push-snippet-generator.php:449
 msgid "Home Assistant"
 msgstr ""
 
@@ -530,7 +530,7 @@ msgstr ""
 
 #: admin/class-setup-wizard.php:386
 #: admin/class-setup-wizard.php:669
-#: includes/class-push-snippet-generator.php:323
+#: includes/class-push-snippet-generator.php:329
 #: includes/premium/class-connector-presets.php:135
 msgid "Tasmota"
 msgstr ""
@@ -575,7 +575,7 @@ msgid "Generic REST (advanced/JSONPath)"
 msgstr ""
 
 #: admin/class-setup-wizard.php:670
-#: includes/class-push-snippet-generator.php:376
+#: includes/class-push-snippet-generator.php:383
 msgid "ESPHome"
 msgstr ""
 
@@ -1715,48 +1715,48 @@ msgid "No entities declared for this channel yet."
 msgstr ""
 
 #. translators: %s: entity name
-#: includes/class-push-snippet-generator.php:329
+#: includes/class-push-snippet-generator.php:335
 #, php-format
 msgid "Console rule for \"%s\" (relay/switch state)"
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:337
+#: includes/class-push-snippet-generator.php:343
 msgid "WebSend cannot set custom headers, so the token travels in the URL (see the warning under \"Security\" in this plugin's documentation). WebSend also has a length limit (511 characters on most builds) — confirmed on real hardware that a channel token plus this rule fits with plenty of room to spare."
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:338
+#: includes/class-push-snippet-generator.php:344
 msgid "For a numeric sensor (temperature, power...), replace \"Power1#State\" with the matching Tasmota rule trigger for your sensor and \"%value%\" stays the same."
 msgstr ""
 
+#: includes/class-push-snippet-generator.php:345
+msgid "On ESP8266 devices (many Sonoff plugs and switches) Tasmota sends this rule over plain HTTP, so the token travels unencrypted. Use a separate channel for this device. If your site redirects HTTP to HTTPS, nothing will arrive: allow plain HTTP for /wp-json/iot-data-widget/v1/ingest or send the value through Home Assistant."
+msgstr ""
+
 #. translators: %s: entity name
-#: includes/class-push-snippet-generator.php:382
+#: includes/class-push-snippet-generator.php:389
 #, php-format
 msgid "YAML for \"%s\" — add under your existing sensor"
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:390
+#: includes/class-push-snippet-generator.php:397
 msgid "Not yet verified against real ESPHome hardware — built from the official http_request component documentation. ESPHome supports custom headers, so the token travels in a header here, not the URL."
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:445
+#: includes/class-push-snippet-generator.php:453
 msgid "configuration.yaml — rest_command (add once)"
 msgstr ""
 
 #. translators: %s: entity name
-#: includes/class-push-snippet-generator.php:452
+#: includes/class-push-snippet-generator.php:460
 #, php-format
 msgid "Automation for \"%s\" — one per entity you want to push"
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:460
-msgid "Not yet verified against a real Home Assistant instance — built from the official rest_command integration documentation."
-msgstr ""
-
-#: includes/class-push-snippet-generator.php:461
+#: includes/class-push-snippet-generator.php:468
 msgid "Home Assistant can usually reach your site's public URL directly and be reached back the same way — pull mode (Home Assistant connector) is often simpler if your WordPress and Home Assistant are on the same network. Use push here mainly if your site is hosted externally and Home Assistant is not otherwise reachable from it (e.g. no Nabu Casa/reverse proxy)."
 msgstr ""
 
-#: includes/class-push-snippet-generator.php:462
+#: includes/class-push-snippet-generator.php:469
 msgid "Replace all three occurrences of sensor.YOUR_HA_ENTITY. The automation also sends every 5 minutes, so the widget does not mark a steady value as stale, and skips the request while the sensor is unavailable."
 msgstr ""
 
