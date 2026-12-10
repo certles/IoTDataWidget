@@ -2,13 +2,13 @@
 Contributors: wpveloxa
 Tags: home assistant, temperature, smart-home, shelly, sensor
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.15
+Stable tag: 1.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show Home Assistant and smart home sensor readings on your WordPress site with a shortcode or block.
+Show Home Assistant and smart home sensor readings on your WordPress site with a shortcode or block. Pro adds more sources, history charts and alerts.
 
 == Description ==
 
@@ -16,22 +16,41 @@ IoT Data Widget lets you embed current values from smart home sensors and device
 
 **Guide and demo:** [How to show one Home Assistant sensor on a WordPress page](https://wpveloxa.com/guides/home-assistant-sensor-wordpress/) · [live demo, in Polish](https://demo-iot.wpveloxa.com/) · [plugin page](https://wpveloxa.com/iot-data-widget/)
 
-The plugin is free and fully functional, not a crippled trial: unlimited connections, Home Assistant, push mode, Generic REST, the Card/Status list/Gauge display styles, the shortcode and Gutenberg block, the setup wizard, and the diagnostics page all work with no time limit and no license.
+The free version is fully functional, not a crippled trial: unlimited connections, Home Assistant, push mode, Generic REST, the Card/Status list/Gauge display styles, the shortcode and Gutenberg block, the setup wizard, and the diagnostics page all work with no time limit and no license. Pro adds more data sources, history graphs and alerts.
 
 = What you can build with it =
 
 * A "conditions right now" box on a guesthouse or holiday-rental site: outdoor temperature, room temperatures, humidity.
 * A status panel for a workshop, greenhouse or server room: a pump or relay shown as "Running" with a green dot, a tank level on a gauge.
+* A kiosk tablet or lobby screen with a full-screen, theme-free page of current values (Pro).
+* An alert by email or webhook when a freezer, aquarium or boiler leaves its safe range (Pro).
 
 = Data sources =
 
 * **Home Assistant** — any entity, picked from a searchable list.
 * **Push mode** — your device, script or Home Assistant automation sends readings to your site; works from any hosting, with ready-to-paste snippets for Shelly, Tasmota, ESPHome and Home Assistant.
 * **Generic REST** — any API that returns JSON, with or without authorization.
+* **Device presets (Pro)** — Shelly, Tasmota and ESPHome (pick the device and enter its IP address, no JSONPath needed; Shelly Gen1 and ESPHome presets are in beta), and Supla (paste the channel's direct link from Supla Cloud).
+* **Shelly Cloud (Pro)**.
+* **MQTT (Pro)** — polled every 2 minutes, or real-time with the optional server-side listener (requires SSH access).
 
-= What's included =
+= Free =
 
 No time limit, no license, unlimited connections: Home Assistant, push mode, Generic REST data sources; Card/Status list/Gauge display styles; status rules (a text and a status colour for a value or range); the setup wizard, shortcode, Gutenberg block, and diagnostics page.
+
+= Pro =
+
+* **More data sources** — device presets for Shelly, Tasmota, ESPHome and Supla, Shelly Cloud, and MQTT.
+* **History graphs** — Chart and Mini trend (sparkline) display styles, plus Grid for entities from different connections in one widget.
+* **Alerts and reports** — email or webhook alerts when a value crosses a threshold, and recurring email reports with min/max/average.
+* **Embed and export** — a token-protected public embed page without the site theme, and CSV export of recorded history.
+* **Manually tracked entities** — history and alerts for widgets placed outside post content, e.g. in theme templates.
+
+= Agency =
+
+The same features as Pro, for up to 25 sites.
+
+Plans and prices: [wpveloxa.com/iot-data-widget](https://wpveloxa.com/iot-data-widget/#pricing). You can also upgrade from **IoT Data Widget → Upgrade** in your WordPress admin.
 
 = External services =
 
@@ -110,11 +129,13 @@ Home Assistant doesn't let you limit what a token can do — it inherits the ful
 
 = How are my device credentials protected? =
 
-Credentials you enter (Home Assistant tokens and Generic REST authorization headers) are encrypted before being stored in your WordPress database, using a key derived from your site's own configuration. This protects them if the database itself leaks — a backup, a database dump, a SQL injection in an unrelated plugin on the same install, or a staging clone. It does **not** protect against someone who has already fully compromised your server, since the encryption key lives on that same server.
+Credentials you enter (Home Assistant tokens and Generic REST authorization headers — plus, in Pro, MQTT broker passwords and Shelly Cloud keys) are encrypted before being stored in your WordPress database, using a key derived from your site's own configuration. This protects them if the database itself leaks — a backup, a database dump, a SQL injection in an unrelated plugin on the same install, or a staging clone. It does **not** protect against someone who has already fully compromised your server, since the encryption key lives on that same server.
 
 If you ever uninstall the plugin, we recommend also revoking the Home Assistant token (and rotating any other credentials you entered) from the device/service side.
 
 Push mode sidesteps this entirely: the plugin never stores any credentials to your devices, because your device sends data to the plugin instead of the other way around.
+
+The Shelly and Tasmota push snippets put the channel token in the URL. A token in a URL can end up in the logs of your web server, a proxy or Cloudflare, so use a header (as the ESPHome and Home Assistant snippets do) whenever your device can send one.
 
 = My device is on the same network as WordPress, but the connection is refused =
 
@@ -148,7 +169,18 @@ English (default) and Polish. The Polish translation is included in the plugin a
 
 No telemetry beyond the opt-in Freemius diagnostics (see "External services" in the description); the plugin author never sees your data or connection details. Credentials are encrypted at rest. Fetched values are cached temporarily (WP Transients, 60s default), not logged or retained beyond that. Uninstalling leaves your data in place unless you check "Remove all plugin data" under Settings first. If the external API/instance you connect to processes personal data, your site's own privacy policy should disclose that connection.
 
+= I bought Pro or Agency. What should I do with the free version? =
+
+Install the Pro or Agency plugin from your purchase confirmation email or your Freemius customer account, and activate your licence. Then deactivate and delete the free version on the Plugins screen. Your connections and settings stay, as long as "Remove all plugin data" is not ticked under IoT Data Widget → Settings.
+
+Pro and Agency updates appear in Dashboard → Updates, like any other plugin. WordPress checks for updates about every 12 hours, so a new version can appear up to 12 hours after its release. Click "Check again" on the Updates screen to see it at once.
+
 == Changelog ==
+
+= 1.0.17 =
+* Pro and Agency plans are available again (Upgrade in the plugin menu).
+* Improved: the diagnostics log hides more forms of passwords and tokens (JSON fields, a bare "Bearer" value, a password in an address).
+* Security hardening: safer storage of saved passwords and tokens, a limit on readings per push request, and clearer notes on tokens in URLs.
 
 = 1.0.15 =
 * Changed: the plugin description lists only what the free version includes.

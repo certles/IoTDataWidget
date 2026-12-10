@@ -829,6 +829,7 @@ class IOTDW_Setup_Wizard {
 			'name'       => $name,
 			'connector'  => IOTDW_Push_Channel_Manager::CONNECTOR_TYPE,
 			'token_hash' => IOTDW_Push_Channel_Manager::hash_token( $token ),
+			'salt_fp'    => IOTDW_Push_Channel_Manager::salt_fingerprint(),
 		);
 		$this->connector_manager->save_connections( $connections );
 
@@ -879,6 +880,7 @@ class IOTDW_Setup_Wizard {
 			function ( $existing ) use ( $connection_id, $token ) {
 				if ( $existing['id'] === $connection_id ) {
 					$existing['token_hash'] = IOTDW_Push_Channel_Manager::hash_token( $token );
+					$existing['salt_fp']    = IOTDW_Push_Channel_Manager::salt_fingerprint();
 				}
 				return $existing;
 			},

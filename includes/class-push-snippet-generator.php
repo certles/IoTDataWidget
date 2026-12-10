@@ -281,6 +281,8 @@ class IOTDW_Push_Snippet_Generator {
 
 		if ( empty( $blocks ) ) {
 			$notes[] = __( 'No entities declared for this channel yet.', 'iot-data-widget' );
+		} else {
+			$notes[] = self::url_token_warning();
 		}
 
 		return array(
@@ -289,6 +291,16 @@ class IOTDW_Push_Snippet_Generator {
 			'blocks'   => $blocks,
 			'notes'    => $notes,
 		);
+	}
+
+	/**
+	 * C-03 (SECURITY-FIX-1): ostrzeżenie przy fragmentach z tokenem w
+	 * adresie (Shelly, Tasmota). Działanie bez zmian.
+	 *
+	 * @return string
+	 */
+	private static function url_token_warning(): string {
+		return __( 'This snippet puts the token in the URL. A token in a URL can end up in the logs of your web server, a proxy or Cloudflare. When a device can send a header, use the header instead.', 'iot-data-widget' );
 	}
 
 	/**
@@ -340,9 +352,10 @@ class IOTDW_Push_Snippet_Generator {
 				),
 			),
 			'notes'    => array(
-				__( 'WebSend cannot set custom headers, so the token travels in the URL (see the warning under "Security" in this plugin\'s documentation). WebSend also has a length limit (511 characters on most builds) — confirmed on real hardware that a channel token plus this rule fits with plenty of room to spare.', 'iot-data-widget' ),
+				__( 'WebSend cannot set custom headers, so the token travels in the URL. WebSend also has a length limit (511 characters on most builds) — confirmed on real hardware that a channel token plus this rule fits with plenty of room to spare.', 'iot-data-widget' ),
 				__( 'For a numeric sensor (temperature, power...), replace "Power1#State" with the matching Tasmota rule trigger for your sensor and "%value%" stays the same.', 'iot-data-widget' ),
 				__( 'On ESP8266 devices (many Sonoff plugs and switches) Tasmota sends this rule over plain HTTP, so the token travels unencrypted. Use a separate channel for this device. If your site redirects HTTP to HTTPS, nothing will arrive: allow plain HTTP for /wp-json/iot-data-widget/v1/ingest or send the value through Home Assistant.', 'iot-data-widget' ),
+				self::url_token_warning(),
 			),
 		);
 	}

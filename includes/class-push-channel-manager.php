@@ -108,6 +108,33 @@ class IOTDW_Push_Channel_Manager {
 	}
 
 	/**
+	 * Odcisk soli WP (C-02, SECURITY-FIX-1): HMAC stałego tekstu, nie sama
+	 * sól. Zapisywany przy utworzeniu kanału i przy nowym tokenie; gdy
+	 * przestanie pasować (zmiana kluczy w wp-config.php), hasz tokenu też
+	 * nie pasuje i urządzenie dostaje 401 — panel mówi wtedy, że trzeba
+	 * wygenerować nowy token.
+	 *
+	 * @return string 16 znaków hex.
+	 */
+	public static function salt_fingerprint(): string {
+		return substr( hash_hmac( 'sha256', 'iotdw_push_salt_check', wp_salt( 'auth' ) ), 0, 16 );
+	}
+
+	/**
+	 * Czy token kanału trzeba wygenerować na nowo, bo sól WP się zmieniła.
+	 * Kanały sprzed 1.0.17 (bez zapisanego odcisku) nie są oznaczane — nie
+	 * da się tego dla nich stwierdzić.
+	 *
+	 * @param array<string, mixed> $connection Połączenie typu push.
+	 * @return bool
+	 */
+	public static function token_needs_regeneration( array $connection ): bool {
+		$stored = isset( $connection['salt_fp'] ) ? (string) $connection['salt_fp'] : '';
+
+		return '' !== $stored && ! hash_equals( $stored, self::salt_fingerprint() );
+	}
+
+	/**
 	 * Czy $raw_token pasuje do zapisanego hasza — hash_equals() (nie ===)
 	 * celowo, żeby porównanie było odporne na timing attack.
 	 *

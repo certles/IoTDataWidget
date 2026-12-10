@@ -237,14 +237,70 @@ class IOTDW_Connector_Manager {
 	 * nie fizycznym ograniczeniem — zakazany wzorzec "trialware"). Wersja
 	 * darmowa nie ma już żadnego limitu liczby połączeń.
 	 *
+	 * C-02 (SECURITY-FIX-1): sekret, którego nie zmieniono, zostaje w bazie
+	 * w zapisanej postaci (bez ponownego szyfrowania), a zapisany sekret,
+	 * którego nie da się odszyfrować (np. po zmianie soli), nie jest po cichu
+	 * nadpisywany pustą wartością — zostaje, dopóki administrator nie wpisze
+	 * nowego (patrz unreadable_secrets()). Gdy szyfrowanie nowej wartości się
+	 * nie uda, nic nie jest zapisywane, a metoda zwraca false.
+	 *
 	 * @param array<int, array<string, string>> $connections Lista połączeń, wartości sekretów JAWNE.
-	 * @return bool Zawsze true — zachowane jako typ zwrotny dla zgodności z
-	 *              dotychczasowymi wywołującymi, które sprawdzają wynik.
+	 * @return bool False, gdy nowego sekretu nie dało się zaszyfrować (nic nie zapisano).
 	 */
 	public function save_connections( array $connections ): bool {
-		update_option( self::CONNECTIONS_OPTION, array_map( array( $this, 'encrypt_secret_fields' ), $connections ) );
+		$stored = array();
+		$raw    = get_option( self::CONNECTIONS_OPTION, array() );
+
+		foreach ( is_array( $raw ) ? $raw : array() as $raw_connection ) {
+			if ( is_array( $raw_connection ) && isset( $raw_connection['id'] ) ) {
+				$stored[ (string) $raw_connection['id'] ] = $raw_connection;
+			}
+		}
+
+		try {
+			$encrypted = array();
+
+			foreach ( $connections as $connection ) {
+				$previous    = $stored[ (string) ( $connection['id'] ?? '' ) ] ?? array();
+				$encrypted[] = $this->encrypt_secret_fields( $connection, $previous );
+			}
+		} catch ( IOTDW_Credential_Cipher_Exception $e ) {
+			return false;
+		}
+
+		update_option( self::CONNECTIONS_OPTION, $encrypted );
 
 		return true;
+	}
+
+	/**
+	 * Połączenia z zapisanym sekretem, którego nie da się odszyfrować (C-02) —
+	 * zwykle po zmianie kluczy bezpieczeństwa w wp-config.php. Panel pokazuje
+	 * dla nich komunikat „wpisz ponownie token lub klucz”.
+	 *
+	 * @return array<int, array{id: string, name: string}>
+	 */
+	public function unreadable_secrets(): array {
+		$raw    = get_option( self::CONNECTIONS_OPTION, array() );
+		$result = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $connection ) {
+			if ( ! is_array( $connection ) ) {
+				continue;
+			}
+
+			foreach ( $this->secret_fields_for( $connection ) as $field ) {
+				if ( isset( $connection[ $field ] ) && is_string( $connection[ $field ] ) && IOTDW_Credential_Cipher::is_unreadable( $connection[ $field ] ) ) {
+					$result[] = array(
+						'id'   => (string) ( $connection['id'] ?? '' ),
+						'name' => (string) ( $connection['name'] ?? '' ),
+					);
+					break;
+				}
+			}
+		}
+
+		return $result;
 	}
 
 	/**
@@ -279,13 +335,31 @@ class IOTDW_Connector_Manager {
 	 * Szyfruje pola-sekrety połączenia (patrz secret_fields_for()).
 	 *
 	 * @param array<string, mixed> $connection Połączenie z polami-sekretami JAWNYMI.
+	 * @param array<string, mixed> $previous   To samo połączenie w postaci zapisanej w bazie (albo pusta tablica).
 	 * @return array<string, mixed> Połączenie z polami-sekretami ZASZYFROWANYMI.
+	 * @throws IOTDW_Credential_Cipher_Exception Gdy nowej wartości nie da się zaszyfrować.
 	 */
-	private function encrypt_secret_fields( array $connection ): array {
+	private function encrypt_secret_fields( array $connection, array $previous = array() ): array {
 		foreach ( $this->secret_fields_for( $connection ) as $field ) {
-			if ( isset( $connection[ $field ] ) && is_string( $connection[ $field ] ) ) {
-				$connection[ $field ] = IOTDW_Credential_Cipher::encrypt( $connection[ $field ] );
+			if ( ! isset( $connection[ $field ] ) || ! is_string( $connection[ $field ] ) ) {
+				continue;
 			}
+
+			$old = isset( $previous[ $field ] ) && is_string( $previous[ $field ] ) ? $previous[ $field ] : '';
+
+			if ( IOTDW_Credential_Cipher::is_encrypted( $old ) ) {
+				if ( IOTDW_Credential_Cipher::is_unreadable( $old ) && '' === $connection[ $field ] ) {
+					$connection[ $field ] = $old;
+					continue;
+				}
+
+				if ( '' !== $connection[ $field ] && IOTDW_Credential_Cipher::decrypt( $old ) === $connection[ $field ] ) {
+					$connection[ $field ] = $old;
+					continue;
+				}
+			}
+
+			$connection[ $field ] = IOTDW_Credential_Cipher::encrypt( $connection[ $field ] );
 		}
 
 		return $connection;

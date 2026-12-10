@@ -56,6 +56,80 @@ class IOTDW_Admin_Page {
 		add_action( 'admin_post_iotdw_save_connection', array( $this, 'handle_save' ) );
 		add_action( 'admin_post_iotdw_delete_connection', array( $this, 'handle_delete' ) );
 		add_action( 'admin_post_iotdw_dismiss_checklist', array( $this, 'handle_dismiss_checklist' ) );
+		add_action( 'admin_notices', array( $this, 'render_credential_notices' ) );
+	}
+
+	/**
+	 * Połączenia i kanały push z problemem z poświadczeniami (C-02).
+	 *
+	 * @return array<int, array{name: string, url: string, type: string}>
+	 */
+	public function credential_problems(): array {
+		$problems = array();
+
+		foreach ( $this->connector_manager->unreadable_secrets() as $connection ) {
+			$problems[] = array(
+				'name' => $connection['name'],
+				'url'  => add_query_arg( 'edit', rawurlencode( $connection['id'] ), admin_url( 'admin.php?page=iot-data-widget' ) ),
+				'type' => 'secret',
+			);
+		}
+
+		foreach ( $this->connector_manager->get_connections() as $connection ) {
+			if ( IOTDW_Push_Channel_Manager::CONNECTOR_TYPE === ( $connection['connector'] ?? '' ) && IOTDW_Push_Channel_Manager::token_needs_regeneration( $connection ) ) {
+				$problems[] = array(
+					'name' => (string) ( $connection['name'] ?? '' ),
+					'url'  => add_query_arg(
+						array(
+							'page'      => IOTDW_Setup_Wizard::PAGE_SLUG,
+							'mode'      => 'push',
+							'push_type' => (string) array_key_first( IOTDW_Setup_Wizard::get_push_platforms() ),
+							'channel'   => $connection['id'],
+						),
+						admin_url( 'admin.php' )
+					),
+					'type' => 'push',
+				);
+			}
+		}
+
+		return $problems;
+	}
+
+	/**
+	 * Komunikat na ekranach wtyczki (C-02): zapisany token lub klucz nie
+	 * daje się odczytać albo token kanału push przestał pasować — zwykle po
+	 * zmianie kluczy bezpieczeństwa w wp-config.php.
+	 */
+	public function render_credential_notices(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( null === $screen || false === strpos( (string) $screen->id, 'iot-data-widget' ) ) {
+			return;
+		}
+
+		foreach ( $this->credential_problems() as $problem ) {
+			if ( 'push' === $problem['type'] ) {
+				/* translators: %s: push channel name. */
+				$message = __( 'The token of the push channel "%s" no longer works, probably because the security keys in wp-config.php changed. Generate a new token and enter it on your device.', 'iot-data-widget' );
+				$link    = __( 'Open the channel', 'iot-data-widget' );
+			} else {
+				/* translators: %s: connection name. */
+				$message = __( 'The saved password, token or key of the connection "%s" cannot be read, probably because the security keys in wp-config.php changed. Edit the connection and enter it again.', 'iot-data-widget' );
+				$link    = __( 'Edit the connection', 'iot-data-widget' );
+			}
+
+			printf(
+				'<div class="notice notice-error"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+				esc_html( sprintf( $message, $problem['name'] ) ),
+				esc_url( $problem['url'] ),
+				esc_html( $link )
+			);
+		}
 	}
 
 	/**
@@ -210,10 +284,12 @@ class IOTDW_Admin_Page {
 				'requires_class' => 'IOTDW_Embed',
 			),
 			array(
-				'label'          => __( 'See the chart/sparkline style', 'iot-data-widget' ),
+				'label'          => $is_premium
+					? __( 'See the chart/sparkline style', 'iot-data-widget' )
+					: __( 'See the chart/sparkline style (Pro)', 'iot-data-widget' ),
 				'description'    => __( 'Plot value history over time instead of a single number — insert the IoT Widget block and choose "Chart" or "Sparkline".', 'iot-data-widget' ),
-				'url'            => admin_url( 'post-new.php' ),
-				'requires_class' => 'IOTDW_Renderer_Chart',
+				'url'            => ( $is_premium || ! function_exists( 'idw_fs' ) ) ? admin_url( 'post-new.php' ) : idw_fs()->pricing_url(),
+				'requires_class' => '',
 			),
 		);
 
@@ -368,12 +444,53 @@ class IOTDW_Admin_Page {
 		// dwa miejsca użycia", ten sam wzorzec co test-connection (Tydzień 2/4).
 		$wizard_type = isset( $fields['iotdw_wizard_type'] ) ? sanitize_key( (string) $fields['iotdw_wizard_type'] ) : '';
 
+		if ( empty( $errors ) ) {
+			if ( $existing ) {
+				foreach ( $connections as $index => $item ) {
+					if ( $item['id'] === $id ) {
+						$connections[ $index ] = $connection;
+						break;
+					}
+				}
+			} else {
+				$connections[] = $connection;
+			}
+
+			// C-02: gdy nowego sekretu nie da się zaszyfrować, nic nie jest
+			// zapisywane, a formularz wraca z komunikatem.
+			if ( ! $this->connector_manager->save_connections( $connections ) ) {
+				$errors[] = __( 'The password or token could not be encrypted, so nothing was saved. Try again. If this keeps happening, ask your host to check the PHP OpenSSL extension.', 'iot-data-widget' );
+			}
+		}
+
+		if ( empty( $errors ) ) {
+			if ( '' !== $wizard_type ) {
+				wp_safe_redirect(
+					add_query_arg(
+						array(
+							'page'       => IOTDW_Setup_Wizard::PAGE_SLUG,
+							'step'       => 3,
+							'type'       => $wizard_type,
+							'connection' => $connection['id'],
+						),
+						admin_url( 'admin.php' )
+					)
+				);
+				exit;
+			}
+
+			wp_safe_redirect( add_query_arg( 'iotdw_notice', 'saved', admin_url( 'admin.php?page=iot-data-widget' ) ) );
+			exit;
+		}
+
 		if ( ! empty( $errors ) ) {
 			set_transient(
 				self::FORM_ERROR_TRANSIENT_PREFIX . get_current_user_id(),
 				array(
 					'errors' => $errors,
-					'data'   => $connection,
+					// C-02: bez sekretów — jawny token nie trafia do bazy,
+					// nawet na minutę; po błędzie trzeba go wpisać ponownie.
+					'data'   => array_diff_key( $connection, array_flip( array( 'token', 'auth_key', 'mqtt_password' ) ) ),
 				),
 				MINUTE_IN_SECONDS
 			);
@@ -405,37 +522,6 @@ class IOTDW_Admin_Page {
 			wp_safe_redirect( $redirect_url );
 			exit;
 		}
-
-		if ( $existing ) {
-			foreach ( $connections as $index => $item ) {
-				if ( $item['id'] === $id ) {
-					$connections[ $index ] = $connection;
-					break;
-				}
-			}
-		} else {
-			$connections[] = $connection;
-		}
-
-		$this->connector_manager->save_connections( $connections );
-
-		if ( '' !== $wizard_type ) {
-			wp_safe_redirect(
-				add_query_arg(
-					array(
-						'page'       => IOTDW_Setup_Wizard::PAGE_SLUG,
-						'step'       => 3,
-						'type'       => $wizard_type,
-						'connection' => $connection['id'],
-					),
-					admin_url( 'admin.php' )
-				)
-			);
-			exit;
-		}
-
-		wp_safe_redirect( add_query_arg( 'iotdw_notice', 'saved', admin_url( 'admin.php?page=iot-data-widget' ) ) );
-		exit;
 	}
 
 	/**

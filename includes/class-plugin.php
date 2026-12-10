@@ -445,7 +445,12 @@ final class IOTDW_Plugin {
 			return;
 		}
 
-		$this->connector_manager->save_connections( $this->connector_manager->get_connections() );
+		// C-02: gdy szyfrowanie się nie uda, nic nie jest zapisane — próba
+		// powtórzy się przy następnym ładowaniu zamiast oznaczać migrację
+		// jako wykonaną.
+		if ( ! $this->connector_manager->save_connections( $this->connector_manager->get_connections() ) ) {
+			return;
+		}
 
 		update_option( self::CREDENTIAL_MIGRATION_OPTION, true );
 	}
@@ -503,6 +508,7 @@ final class IOTDW_Plugin {
 
 		require_once IOTDW_PLUGIN_DIR . 'includes/class-push-channel-manager.php';
 		require_once IOTDW_PLUGIN_DIR . 'includes/connectors/class-push-channel-connector.php';
+		require_once IOTDW_PLUGIN_DIR . 'includes/class-credential-cipher-exception.php';
 		require_once IOTDW_PLUGIN_DIR . 'includes/class-credential-cipher.php';
 		require_once IOTDW_PLUGIN_DIR . 'includes/class-connector-manager.php';
 		require_once IOTDW_PLUGIN_DIR . 'includes/class-diagnostics-logger.php';

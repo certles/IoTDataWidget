@@ -338,7 +338,10 @@ class IOTDW_Settings_Page {
 			$partitioned['valid']
 		);
 
-		$this->connector_manager->save_connections( $merged );
+		// C-02: gdy nowego sekretu nie da się zaszyfrować, nic nie jest zapisane.
+		if ( ! $this->connector_manager->save_connections( $merged ) ) {
+			return $this->failed_import( array( __( 'The passwords or tokens could not be encrypted, so nothing was imported. Ask your host to check the PHP OpenSSL extension.', 'iot-data-widget' ) ) );
+		}
 
 		return array(
 			'success'  => true,

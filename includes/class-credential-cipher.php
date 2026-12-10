@@ -26,6 +26,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class IOTDW_Credential_Cipher {
 
 	/**
+	 * Metoda wymuszona w testach (symulacja błędu OpenSSL). Tylko dla testów.
+	 *
+	 * @var string|null
+	 */
+	private static $method_for_tests = null;
+
+	/**
 	 * Metoda szyfrowania OpenSSL. CBC, nie GCM — GCM wymaga PHP 7.1+ i tak
 	 * jest dostępny (Requires PHP 8.1), ale CBC z osobnym, losowym IV per
 	 * wartość daje ten sam realny poziom ochrony dla tego zagrożenia
@@ -50,22 +57,29 @@ class IOTDW_Credential_Cipher {
 	 * szyfrowanie pustego stringa i tak dawałoby niepustą wartość — myliłoby
 	 * "brak tokenu" z "token, którego nie znamy" przy odczycie).
 	 *
+	 * Przy błędzie OpenSSL rzuca wyjątek (C-02): jawny tekst nigdy nie
+	 * trafia do bazy, a formularz pokazuje komunikat i nie zapisuje pola.
+	 *
 	 * @param string $plaintext Wartość jawna.
 	 * @return string Zaszyfrowana wartość z prefiksem, albo pusty string.
+	 * @throws IOTDW_Credential_Cipher_Exception Gdy OpenSSL nie zaszyfruje wartości.
 	 */
 	public static function encrypt( string $plaintext ): string {
 		if ( '' === $plaintext ) {
 			return '';
 		}
 
-		$iv        = openssl_random_pseudo_bytes( openssl_cipher_iv_length( self::CIPHER_METHOD ) );
-		$encrypted = openssl_encrypt( $plaintext, self::CIPHER_METHOD, self::derive_key(), OPENSSL_RAW_DATA, $iv );
+		$method    = self::method();
+		$iv_length = in_array( $method, openssl_get_cipher_methods(), true ) ? openssl_cipher_iv_length( $method ) : false;
+		$encrypted = false;
+
+		if ( false !== $iv_length && $iv_length > 0 ) {
+			$iv        = random_bytes( $iv_length );
+			$encrypted = openssl_encrypt( $plaintext, $method, self::derive_key(), OPENSSL_RAW_DATA, $iv );
+		}
 
 		if ( false === $encrypted ) {
-			// Nie powinno się zdarzyć z poprawnym kluczem/IV o właściwej
-			// długości — ale lepiej zostawić wartość jawną niż rzucić
-			// wyjątkiem, który zablokowałby zapis całego połączenia.
-			return $plaintext;
+			throw new IOTDW_Credential_Cipher_Exception( 'Encryption failed.' );
 		}
 
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binarny IV/szyfrogram zapisywany jako tekst w opcji, nie obfuskacja kodu.
@@ -107,6 +121,38 @@ class IOTDW_Credential_Cipher {
 		$decrypted = openssl_decrypt( $ciphertext, self::CIPHER_METHOD, self::derive_key(), OPENSSL_RAW_DATA, $iv );
 
 		return false !== $decrypted ? $decrypted : '';
+	}
+
+	/**
+	 * Czy zapisanej wartości nie da się odszyfrować (C-02) — np. po zmianie
+	 * soli w wp-config.php. decrypt() zwraca wtedy '' (encrypt('') nigdy
+	 * nie daje wartości z prefiksem, więc '' z zaszyfrowanej wartości
+	 * oznacza błąd, nie pusty sekret).
+	 *
+	 * @param string $value Wartość z bazy.
+	 * @return bool
+	 */
+	public static function is_unreadable( string $value ): bool {
+		return self::is_encrypted( $value ) && '' === self::decrypt( $value );
+	}
+
+	/**
+	 * Wymusza metodę szyfrowania w testach (np. nieistniejącą, żeby
+	 * zasymulować błąd OpenSSL); null przywraca domyślną. Tylko dla testów.
+	 *
+	 * @param string|null $method Metoda albo null.
+	 */
+	public static function set_method_for_tests( ?string $method ): void {
+		self::$method_for_tests = $method;
+	}
+
+	/**
+	 * Metoda szyfrowania używana przez encrypt().
+	 *
+	 * @return string
+	 */
+	private static function method(): string {
+		return self::$method_for_tests ?? self::CIPHER_METHOD;
 	}
 
 	/**

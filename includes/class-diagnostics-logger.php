@@ -393,6 +393,44 @@ class IOTDW_Diagnostics_Logger {
 		);
 		$message  = null !== $redacted ? $redacted : $message;
 
+		// C-01 (przegląd bezpieczeństwa 2026-12): cztery formy, których wzorce
+		// wyżej nie łapały.
+		// 1. Pole JSON, np. {"token":"…"} albo {"api_key": "…"} — ciało
+		// odpowiedzi API wklejone w komunikat.
+		$redacted = preg_replace(
+			'/("(?:[\w-]*(?:token|secret|password|passwd|pwd)[\w-]*|api[_-]?key|apikey|auth_key)"\s*:\s*")[^"]*(")/i',
+			'$1[REDACTED]$2',
+			$message
+		);
+		$message  = null !== $redacted ? $redacted : $message;
+
+		// 2. Samo "Bearer xxx" bez nazwy nagłówka (już zredagowane
+		// "Authorization: Bearer [REDACTED]" zostaje bez zmian).
+		$redacted = preg_replace(
+			'/(\bBearer\s+)(?!\[REDACTED\])\S+/i',
+			'$1[REDACTED]',
+			$message
+		);
+		$message  = null !== $redacted ? $redacted : $message;
+
+		// 3. Dane logowania w adresie: scheme://użytkownik:hasło@host.
+		$redacted = preg_replace(
+			'#(//[^/@\s:]+:)[^@\s/]+(@)#',
+			'$1[REDACTED]$2',
+			$message
+		);
+		$message  = null !== $redacted ? $redacted : $message;
+
+		// 4. "klucz=wartość" zakodowane w URL-u (token%3D…), np. adres
+		// przekazany jako parametr innego adresu. Wartość kończy się na
+		// zakodowanym "&" (%26) albo na zwykłym separatorze.
+		$redacted = preg_replace(
+			'/((?:token|api[_-]?key|apikey|secret|password|passwd|pwd|auth_key|access_token)%3D)(?:(?!%26)[^&\s"\'])+/i',
+			'$1[REDACTED]',
+			$message
+		);
+		$message  = null !== $redacted ? $redacted : $message;
+
 		// Link "bezpośredni" Supla (preset 'supla_direct', poprawka
 		// 2026-08-28) niesie klucz dostępu wprost W ŚCIEŻCE URL-a
 		// (/state/{channel}/{HASH}/read), nie w query stringu ani nagłówku —

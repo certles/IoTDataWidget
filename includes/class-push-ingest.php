@@ -31,6 +31,13 @@ class IOTDW_Push_Ingest {
 	const MAX_PAYLOAD_BYTES = 8192;
 
 	/**
+	 * Najwięcej odczytów w jednym żądaniu (C-04, SECURITY-FIX-1). Każdy
+	 * przyjęty odczyt to wiersz historii (IOTDW_History_Recorder nie ma
+	 * własnego progu), więc limit ogranicza też zapis do bazy.
+	 */
+	const MAX_READINGS_PER_REQUEST = 50;
+
+	/**
 	 * Wzorzec dozwolonej nazwy encji (§3 planu).
 	 */
 	const ENTITY_KEY_PATTERN = '/^[a-z0-9_.:-]{1,120}$/';
@@ -143,6 +150,19 @@ class IOTDW_Push_Ingest {
 			return $this->error_response( __( 'No valid reading found in the request body.', 'iot-data-widget' ), 400 );
 		}
 
+		// C-04: ponad limit nic nie jest zapisywane.
+		if ( count( $readings ) > self::MAX_READINGS_PER_REQUEST ) {
+			return $this->error_response(
+				sprintf(
+					/* translators: %d: maximum number of readings in one request */
+					__( 'Too many readings in one request — max %d.', 'iot-data-widget' ),
+					self::MAX_READINGS_PER_REQUEST
+				),
+				413,
+				'too_many_readings'
+			);
+		}
+
 		$accepted = 0;
 		$skipped  = 0;
 		$errors   = array();
@@ -180,15 +200,20 @@ class IOTDW_Push_Ingest {
 	 *
 	 * @param string $message Czytelny komunikat (dla człowieka debugującego regułę urządzenia — patrz §2 planu).
 	 * @param int    $status  Kod HTTP.
+	 * @param string $code    Opcjonalny kod błędu do odczytu przez maszynę.
 	 * @return WP_REST_Response
 	 */
-	private function error_response( string $message, int $status ): WP_REST_Response {
-		$response = rest_ensure_response(
-			array(
-				'ok'    => false,
-				'error' => $message,
-			)
+	private function error_response( string $message, int $status, string $code = '' ): WP_REST_Response {
+		$body = array(
+			'ok'    => false,
+			'error' => $message,
 		);
+
+		if ( '' !== $code ) {
+			$body['code'] = $code;
+		}
+
+		$response = rest_ensure_response( $body );
 		$response->set_status( $status );
 
 		return $response;
